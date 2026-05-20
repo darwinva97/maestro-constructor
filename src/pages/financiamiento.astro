@@ -1,0 +1,343 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Greca from '../components/Greca.astro';
+
+const planes = [
+  {
+    nombre: 'Plan corto',
+    plazo: '3 meses',
+    cuotas: '3 cuotas iguales',
+    desc: 'Para obras pequenas o quienes prefieren terminar pronto. Sin intereses.',
+    para: 'Banos, cocinas, trabajos puntuales.',
+    destacado: false,
+    color: '#c08a3e',
+  },
+  {
+    nombre: 'Plan estandar',
+    plazo: '12 meses',
+    cuotas: '12 cuotas mensuales',
+    desc: 'El plan que mas familias eligen. Interes minimo, mucho menor que un banco.',
+    para: 'Remodelaciones, ampliaciones medianas.',
+    destacado: true,
+    color: '#1e4d6b',
+  },
+  {
+    nombre: 'Plan largo',
+    plazo: '24 meses',
+    cuotas: '24 cuotas mensuales',
+    desc: 'Para obras grandes. Te damos dos anos para pagar con cuotas comodas.',
+    para: 'Casa nueva, ampliacion completa.',
+    destacado: false,
+    color: '#a04a32',
+  },
+];
+
+const requisitos = [
+  'DNI vigente',
+  'Comprobante de ingresos (boleta, recibo o declaracion)',
+  'Una referencia personal',
+  'Inicial entre 20% y 30% del valor de la obra',
+];
+
+const faqs = [
+  {
+    q: 'Cobran intereses?',
+    a: 'El plan de 3 meses no cobra intereses. El de 12 y 24 meses tiene un interes minimo que cubre el costo del tiempo. Te lo muestro en hoja antes de firmar &mdash; sin sorpresas.',
+  },
+  {
+    q: 'Son ustedes un banco o financiera?',
+    a: 'No. Somos una empresa de construccion. El credito te lo damos directamente nosotros, sin intermediarios. Por eso podemos ser flexibles si surge algun imprevisto familiar.',
+  },
+  {
+    q: 'Que pasa si no puedo pagar una cuota?',
+    a: 'Avisanos antes. Conmigo siempre se conversa. He reprogramado cuotas a familias que tuvieron emergencias &mdash; con honestidad de ambos lados todo se arregla.',
+  },
+  {
+    q: 'Necesito tener historial crediticio?',
+    a: 'No es indispensable. Lo que mas pesa es que tengas un ingreso estable y que conversemos honestamente sobre tu situacion. He trabajado con familias que ningun banco les daria credito.',
+  },
+  {
+    q: 'Puedo pagar adelantado?',
+    a: 'Por supuesto, y sin penalidad. Si quieres cancelar antes te cobramos solo lo proporcional al tiempo usado.',
+  },
+  {
+    q: 'Que documento firmamos?',
+    a: 'Un contrato simple, en lenguaje claro, con cifras a la vista. Cada cuota tiene fecha y monto. Te quedas con copia firmada y sellada.',
+  },
+  {
+    q: 'La obra comienza antes de terminar de pagar?',
+    a: 'Si. Trabajamos por etapas: tu pagas inicial, comenzamos. El resto va en cuotas mientras la obra avanza y se termina en el plazo acordado.',
+  },
+];
+---
+<Layout title="Pago a credito &mdash; Maestro Constructor">
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Pago a credito</span>
+      <h1>Sabemos que construir cuesta. Por eso te damos tiempo.</h1>
+      <p class="lede">
+        En 30 anos he visto a muchas familias postergar su casa porque la plata no alcanzaba toda junta.
+        Por eso ofrecemos tres formas de pagar la obra en cuotas &mdash; con honestidad, sin trampas, sin letra chica.
+      </p>
+    </div>
+    <Greca height={16} variant="cenefa"/>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Tres planes</span>
+        <h2>Eliges el plazo que mejor te queda</h2>
+        <p class="section-sub">Todos los planes incluyen presupuesto detallado, cronograma escrito y garantia de obra.</p>
+      </div>
+      <div class="planes-grid">
+        {planes.map(p => (
+          <article class={`plan-card${p.destacado ? ' destacado' : ''}`} style={`--accent:${p.color}`}>
+            <svg class="plan-greca" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
+              <pattern id={`pg-${p.plazo}`} x="0" y="0" width="20" height="14" patternUnits="userSpaceOnUse">
+                <path d="M0 7 L5 1 L10 7 L15 1 L20 7" fill="none" stroke="currentColor" stroke-width="1" style={`color:${p.color}`}/>
+              </pattern>
+              <rect width="300" height="14" fill={`url(#pg-${p.plazo})`}/>
+            </svg>
+            {p.destacado && <span class="badge">Mas elegido</span>}
+            <h3>{p.nombre}</h3>
+            <p class="plan-plazo">{p.plazo}</p>
+            <p class="plan-cuotas">{p.cuotas}</p>
+            <p class="plan-desc">{p.desc}</p>
+            <div class="plan-divider"></div>
+            <p class="plan-para">
+              <strong>Recomendado para:</strong><br/>
+              {p.para}
+            </p>
+            <a class="btn btn-card" href="/contacto">Pedir este plan</a>
+            <svg class="plan-greca" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true">
+              <pattern id={`pg2-${p.plazo}`} x="0" y="0" width="20" height="14" patternUnits="userSpaceOnUse">
+                <path d="M0 7 L5 1 L10 7 L15 1 L20 7" fill="none" stroke="currentColor" stroke-width="1" style={`color:${p.color}`}/>
+              </pattern>
+              <rect width="300" height="14" fill={`url(#pg2-${p.plazo})`}/>
+            </svg>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-kraft">
+    <div class="container req-row">
+      <div>
+        <span class="eyebrow">Que necesitas</span>
+        <h2>Los requisitos son simples</h2>
+        <p>
+          DNI y comprobante de ingresos &mdash; eso es todo.
+          No te pedimos historial crediticio, ni avales complicados, ni papeles que sean dificiles de conseguir.
+        </p>
+      </div>
+      <ul class="req-list">
+        {requisitos.map(r => (
+          <li>
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M5 9 L8 12 L13 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>{r}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <div class="section-head">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Lo que casi siempre nos preguntan</h2>
+      </div>
+      <div class="faq-list">
+        {faqs.map(f => (
+          <details class="faq">
+            <summary>
+              <span>{f.q}</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              <p set:html={f.a}/>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container-narrow cta-final">
+      <Greca height={14} variant="rombo" color="#1e4d6b"/>
+      <h2 style="margin-top:24px;">Tienes una obra en mente?</h2>
+      <p>Cuentame que quieres hacer y que plazo te queda comodo. Conversamos sin compromiso.</p>
+      <a class="btn btn-primary btn-lg" href="/contacto">Conversar con el maestro</a>
+      <Greca height={14} variant="rombo" color="#1e4d6b"/>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .page-head {
+    background: var(--cal);
+    padding: 64px 0 24px;
+    border-bottom: 1px solid var(--tinta);
+    text-align: center;
+  }
+  .page-head .eyebrow { display: inline-block; margin-bottom: 12px; }
+  .lede { max-width: 62ch; margin: 0 auto 32px; color: var(--cuero); font-size: 1.1rem; }
+
+  .section { padding: 80px 0; }
+  .section-kraft { background: var(--kraft); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  .section-head .eyebrow { display: block; margin-bottom: 10px; }
+  .section-sub { color: var(--muted); margin: 0; font-size: 1rem; }
+
+  .planes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .plan-card {
+    background: var(--cal-crudo);
+    border: 1.5px solid var(--tinta);
+    border-radius: 6px;
+    padding: 20px 28px 28px;
+    box-shadow: var(--shadow-warm);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .plan-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-warm-hover); }
+  .plan-card.destacado {
+    border-color: var(--accent);
+    border-width: 2.5px;
+    background: #fffaf0;
+  }
+  .plan-greca { display: block; width: 100%; height: 14px; }
+  .badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #faf6ec;
+    border: 1px solid var(--tinta);
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 3px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .plan-card h3 { font-size: 1.4rem; margin: 18px 0 6px; }
+  .plan-plazo {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--accent);
+    margin: 0 0 4px;
+    line-height: 1;
+    font-weight: 600;
+  }
+  .plan-cuotas { font-size: 0.95rem; color: var(--muted); margin-bottom: 14px; }
+  .plan-desc { font-size: 0.98rem; color: var(--cuero); margin-bottom: 16px; }
+  .plan-divider { height: 1px; background: var(--muted); opacity: 0.4; margin: 6px 0 14px; }
+  .plan-para { font-size: 0.92rem; color: var(--cuero); flex: 1; margin-bottom: 18px; }
+  .btn-card {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 11px 18px;
+    border: 1.5px solid var(--tinta);
+    border-radius: 5px;
+    background: var(--tinta);
+    color: #faf6ec;
+    font-weight: 600;
+    font-family: 'Source Sans 3', sans-serif;
+    transition: background .15s, transform .12s;
+  }
+  .btn-card:hover { background: var(--talavera); color: #faf6ec; transform: translateY(-1px); }
+
+  .req-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .req-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .req-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    padding: 14px 18px;
+    border-radius: 4px;
+    color: var(--tinta);
+    font-size: 1rem;
+  }
+  .req-list svg { color: var(--talavera); flex-shrink: 0; }
+
+  .faq-list { display: grid; gap: 12px; }
+  .faq {
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .faq summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: 'Lora', serif;
+    font-size: 1.08rem;
+    color: var(--tinta);
+    font-weight: 500;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary:hover { background: var(--kraft-soft); }
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--tinta);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: var(--ladrillo);
+    background: var(--cal);
+    transition: transform .2s, background .15s;
+    flex-shrink: 0;
+  }
+  .faq[open] .faq-icon { transform: rotate(45deg); background: var(--ladrillo); color: #faf6ec; border-color: var(--ladrillo); }
+  .faq-body { padding: 0 22px 20px; color: var(--cuero); border-top: 1px dashed var(--muted); padding-top: 14px; }
+  .faq-body p { margin: 0; }
+
+  .cta-section { background: var(--kraft); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .cta-final { text-align: center; }
+  .cta-final p { color: var(--cuero); margin-bottom: 22px; }
+
+  .btn { display: inline-block; padding: 14px 28px; font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 1.05rem; border-radius: 5px; border: 1.5px solid var(--tinta); text-decoration: none; transition: transform .12s, box-shadow .15s, background .15s; }
+  .btn-primary { background: var(--talavera); color: #faf6ec; }
+  .btn-primary:hover { background: #143b53; transform: translateY(-1px); box-shadow: var(--shadow-warm-hover); }
+  .btn-lg { padding: 14px 28px; }
+
+  @media (max-width: 900px) {
+    .planes-grid { grid-template-columns: 1fr; }
+    .req-row { grid-template-columns: 1fr; gap: 32px; }
+    .section { padding: 60px 0; }
+  }
+</style>

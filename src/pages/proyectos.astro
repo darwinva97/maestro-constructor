@@ -1,0 +1,243 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Greca from '../components/Greca.astro';
+
+const proyectos = [
+  {
+    nombre: 'Casa Mendoza',
+    tipo: 'Casa nueva de 2 pisos',
+    ubicacion: 'San Juan de Lurigancho',
+    ano: 2021,
+    m2: 145,
+    nota: 'Lo mas bonito fue ver a los chicos en su cuarto nuevo el dia de la entrega. La senora Mendoza lloraba.',
+    colores: ['#a04a32', '#c08a3e', '#6b3e1e'],
+  },
+  {
+    nombre: 'Departamento Vargas',
+    tipo: 'Remodelacion integral',
+    ubicacion: 'Pueblo Libre',
+    ano: 2023,
+    m2: 78,
+    nota: 'Cambiamos todo &mdash; pisos, cocina, bano. La senora Rosa queria un departamento de revista y eso le entregue.',
+    colores: ['#1e4d6b', '#2d6a8f', '#c08a3e'],
+  },
+  {
+    nombre: 'Ampliacion familia Quispe',
+    tipo: 'Segundo piso completo',
+    ubicacion: 'Comas',
+    ano: 2022,
+    m2: 92,
+    nota: 'Reforzamos columnas y levantamos el segundo piso en 4 meses. La familia entera ayudo trayendo el almuerzo cada dia.',
+    colores: ['#6b3e1e', '#a04a32', '#d4a05a'],
+  },
+  {
+    nombre: 'Casa Salazar',
+    tipo: 'Casa nueva de 3 pisos',
+    ubicacion: 'Surco',
+    ano: 2019,
+    m2: 220,
+    nota: 'Diseno mas elaborado, con doble altura en la sala. Don Luis venia cada sabado a tomar foto del avance.',
+    colores: ['#1e4d6b', '#c08a3e', '#f5f1e8'],
+  },
+  {
+    nombre: 'Cocina de los Castillo',
+    tipo: 'Remodelacion de cocina',
+    ubicacion: 'Magdalena del Mar',
+    ano: 2024,
+    m2: 18,
+    nota: 'Cuatro semanas, mesones de granito negro y muebles altos hasta el techo. La senora ahora cocina con musica.',
+    colores: ['#2b1f12', '#6b3e1e', '#c08a3e'],
+  },
+  {
+    nombre: 'Bano principal Flores',
+    tipo: 'Remodelacion de bano',
+    ubicacion: 'San Borja',
+    ano: 2023,
+    m2: 9,
+    nota: 'Bano pequeno pero con marmol travertino. Cambiamos tuberias viejas que tenian 40 anos. Cero filtraciones.',
+    colores: ['#1e4d6b', '#f5f1e8', '#c08a3e'],
+  },
+  {
+    nombre: 'Casa Huaman',
+    tipo: 'Casa nueva de 2 pisos',
+    ubicacion: 'Ate',
+    ano: 2020,
+    m2: 130,
+    nota: 'Construida con plata juntada por anos. Cuide cada sol como si fuera mio. Quedo solida y bonita.',
+    colores: ['#a04a32', '#6b3e1e', '#f5f1e8'],
+  },
+  {
+    nombre: 'Tienda y vivienda Reyes',
+    tipo: 'Construccion mixta',
+    ubicacion: 'Villa El Salvador',
+    ano: 2024,
+    m2: 165,
+    nota: 'Tienda en el primer piso, casa en el segundo. Don Pedro pudo abrir su negocio y mudarse el mismo mes.',
+    colores: ['#c08a3e', '#a04a32', '#1e4d6b'],
+  },
+];
+---
+<Layout title="Proyectos &mdash; Maestro Constructor">
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Obras realizadas</span>
+      <h1>Ocho casas, ocho historias</h1>
+      <p class="lede">
+        No te muestro todas porque algunas familias prefieren no salir.
+        Estas son obras de los ultimos cinco anos, con permiso de los duenos.
+      </p>
+    </div>
+    <Greca height={16} variant="cenefa"/>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="proj-grid">
+        {proyectos.map((p, i) => (
+          <article class="proj-card">
+            <div class="proj-img" aria-hidden="true">
+              <svg viewBox="0 0 400 240" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id={`g-${i}`} x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color={p.colores[0]}/>
+                    <stop offset="50%" stop-color={p.colores[1]}/>
+                    <stop offset="100%" stop-color={p.colores[2]}/>
+                  </linearGradient>
+                  <pattern id={`brick-${i}`} x="0" y="0" width="40" height="20" patternUnits="userSpaceOnUse">
+                    <rect width="40" height="20" fill="none"/>
+                    <path d="M0 10 L40 10 M20 0 L20 10 M0 20 L40 20 M0 0 L0 10 M40 0 L40 10" stroke="rgba(43,31,18,0.18)" stroke-width="0.5"/>
+                  </pattern>
+                </defs>
+                <rect width="400" height="240" fill={`url(#g-${i})`}/>
+                <rect width="400" height="240" fill={`url(#brick-${i})`}/>
+                {/* Silueta de casa */}
+                <g opacity="0.35" fill="#2b1f12">
+                  <path d="M80 180 L80 110 L160 70 L240 110 L240 180 Z" opacity="0.4"/>
+                  <path d="M80 110 L160 70 L240 110" fill="none" stroke="#2b1f12" stroke-width="1.5" opacity="0.6"/>
+                  <rect x="140" y="140" width="40" height="40" fill="#2b1f12" opacity="0.55"/>
+                  <rect x="100" y="125" width="22" height="22" fill="#2b1f12" opacity="0.4"/>
+                  <rect x="200" y="125" width="22" height="22" fill="#2b1f12" opacity="0.4"/>
+                  <path d="M260 200 L260 130 L340 100 L340 200 Z" opacity="0.3"/>
+                </g>
+              </svg>
+              <span class="proj-tag">{p.tipo}</span>
+            </div>
+            <div class="proj-body">
+              <h3>{p.nombre}</h3>
+              <div class="proj-meta">
+                <span>{p.ubicacion}</span>
+                <span class="dot">&middot;</span>
+                <span>{p.ano}</span>
+                <span class="dot">&middot;</span>
+                <span>{p.m2} m&sup2;</span>
+              </div>
+              <p class="proj-nota">
+                <span class="nota-mark">&ldquo;</span>
+                <span set:html={p.nota}/>
+                <span class="nota-mark">&rdquo;</span>
+              </p>
+              <p class="firma">&mdash; Jose, el maestro</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container-narrow cta-final">
+      <Greca height={14} variant="rombo" color="#a04a32"/>
+      <h2 style="margin-top:24px;">Quieres ser la proxima obra?</h2>
+      <p>Tengo cupo para tres obras grandes al ano. Si quieres conversar, llamame.</p>
+      <a class="btn btn-primary btn-lg" href="/contacto">Conversemos</a>
+      <Greca height={14} variant="rombo" color="#a04a32"/>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .page-head {
+    background: var(--cal);
+    padding: 64px 0 24px;
+    border-bottom: 1px solid var(--tinta);
+    text-align: center;
+  }
+  .page-head .eyebrow { display: inline-block; margin-bottom: 12px; }
+  .lede { max-width: 60ch; margin: 0 auto 32px; color: var(--cuero); font-size: 1.1rem; }
+
+  .section { padding: 80px 0; }
+  .proj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+  }
+  .proj-card {
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: var(--shadow-warm);
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+    display: flex;
+    flex-direction: column;
+  }
+  .proj-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-warm-hover); border-color: var(--talavera); }
+  .proj-img {
+    width: 100%;
+    aspect-ratio: 5/3;
+    position: relative;
+    border-bottom: 1px solid var(--tinta);
+    overflow: hidden;
+  }
+  .proj-img svg { width: 100%; height: 100%; display: block; }
+  .proj-tag {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    color: var(--tinta);
+    font-size: 0.78rem;
+    padding: 5px 12px;
+    border-radius: 3px;
+    font-weight: 500;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .proj-body { padding: 24px 24px 26px; flex: 1; display: flex; flex-direction: column; }
+  .proj-body h3 { margin-bottom: 6px; font-size: 1.35rem; }
+  .proj-meta {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .proj-meta .dot { color: var(--ocre); }
+  .proj-nota {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--tinta);
+    font-size: 1rem;
+    line-height: 1.55;
+    flex: 1;
+  }
+  .nota-mark { color: var(--ladrillo); font-size: 1.3rem; font-weight: 700; }
+  .firma { font-family: 'Caveat', cursive; font-size: 1.3rem; color: var(--talavera); margin: 14px 0 0; }
+
+  .cta-section { background: var(--kraft); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .cta-final { text-align: center; }
+  .cta-final p { color: var(--cuero); margin-bottom: 22px; }
+
+  .btn { display: inline-block; padding: 14px 28px; font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 1.05rem; border-radius: 5px; border: 1.5px solid var(--tinta); text-decoration: none; transition: transform .12s, box-shadow .15s, background .15s; }
+  .btn-primary { background: var(--talavera); color: #faf6ec; }
+  .btn-primary:hover { background: #143b53; transform: translateY(-1px); box-shadow: var(--shadow-warm-hover); }
+  .btn-lg { padding: 14px 28px; }
+
+  @media (max-width: 760px) {
+    .section { padding: 56px 0; }
+  }
+</style>

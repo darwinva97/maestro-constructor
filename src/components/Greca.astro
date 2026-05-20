@@ -1,0 +1,35 @@
+---
+export interface Props {
+  color?: string;
+  height?: number;
+  variant?: 'wave' | 'rombo' | 'cenefa';
+}
+const { color = '#2b1f12', height = 14, variant = 'cenefa' } = Astro.props;
+---
+{variant === 'cenefa' && (
+  <svg class="greca" viewBox="0 0 240 14" preserveAspectRatio="none" style={`height:${height}px;color:${color}`} aria-hidden="true">
+    <pattern id={`p-cenefa-${color.replace('#','')}`} x="0" y="0" width="24" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7 L6 1 L12 7 L18 1 L24 7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M0 13 L24 13" stroke="currentColor" stroke-width="0.7"/>
+      <circle cx="12" cy="7" r="1" fill="currentColor"/>
+    </pattern>
+    <rect width="240" height="14" fill={`url(#p-cenefa-${color.replace('#','')})`}/>
+  </svg>
+)}
+{variant === 'rombo' && (
+  <svg class="greca" viewBox="0 0 240 14" preserveAspectRatio="none" style={`height:${height}px;color:${color}`} aria-hidden="true">
+    <pattern id={`p-rombo-${color.replace('#','')}`} x="0" y="0" width="16" height="14" patternUnits="userSpaceOnUse">
+      <path d="M8 1 L15 7 L8 13 L1 7 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+      <circle cx="8" cy="7" r="0.8" fill="currentColor"/>
+    </pattern>
+    <rect width="240" height="14" fill={`url(#p-rombo-${color.replace('#','')})`}/>
+  </svg>
+)}
+{variant === 'wave' && (
+  <svg class="greca" viewBox="0 0 240 14" preserveAspectRatio="none" style={`height:${height}px;color:${color}`} aria-hidden="true">
+    <pattern id={`p-wave-${color.replace('#','')}`} x="0" y="0" width="20" height="14" patternUnits="userSpaceOnUse">
+      <path d="M0 7 Q5 1 10 7 T20 7" fill="none" stroke="currentColor" stroke-width="1.2"/>
+    </pattern>
+    <rect width="240" height="14" fill={`url(#p-wave-${color.replace('#','')})`}/>
+  </svg>
+)}

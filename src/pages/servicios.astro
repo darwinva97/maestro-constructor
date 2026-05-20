@@ -1,0 +1,240 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Greca from '../components/Greca.astro';
+
+const servicios = [
+  {
+    titulo: 'Construccion de casa nueva',
+    descripcion: 'Desde los planos y los cimientos hasta entregarte las llaves. Te acompano en cada decision: estructura, distribucion, acabados.',
+    incluye: ['Replanteo del terreno', 'Cimentacion y estructura', 'Albanileria y muros', 'Instalaciones electricas y sanitarias', 'Acabados completos'],
+    tiempo: '6 a 10 meses',
+    nota: 'Lo dirijo yo mismo, en obra, de lunes a sabado.',
+    color: '#1e4d6b',
+  },
+  {
+    titulo: 'Ampliaciones',
+    descripcion: 'Un segundo piso, un cuarto adicional, un techo nuevo. Calculo bien la estructura existente para no danar lo que ya tienes.',
+    incluye: ['Estudio de la estructura existente', 'Refuerzo si hace falta', 'Levantamiento del nuevo modulo', 'Acabados que combinen con lo viejo'],
+    tiempo: '2 a 5 meses',
+    nota: 'Lo hago personalmente. Cada casa tiene su propia historia.',
+    color: '#a04a32',
+  },
+  {
+    titulo: 'Remodelacion de cocinas',
+    descripcion: 'Cambio de muebles, mesones, instalaciones, enchapes. Trabajamos por etapas para que puedas usar tu cocina lo antes posible.',
+    incluye: ['Demolicion controlada', 'Cambio de instalaciones', 'Enchape de pared y piso', 'Muebles de melamina o madera', 'Mesones de granito o cuarzo'],
+    tiempo: '3 a 6 semanas',
+    nota: 'Supervisado directamente. Dejo todo limpio cada dia.',
+    color: '#c08a3e',
+  },
+  {
+    titulo: 'Remodelacion de banos',
+    descripcion: 'Renovacion completa: ceramica, sanitarios, griferia, instalaciones. Aseguro que no haya filtraciones por anos.',
+    incluye: ['Picado y demolicion', 'Cambio de tuberias', 'Impermeabilizacion', 'Enchape completo', 'Sanitarios y griferia'],
+    tiempo: '2 a 4 semanas',
+    nota: 'Lo hago personalmente. La impermeabilizacion no se negocia.',
+    color: '#6b3e1e',
+  },
+  {
+    titulo: 'Acabados y enchapes',
+    descripcion: 'Pisos, paredes, cielos rasos, pintura. Trabajo fino para que la casa se vea como te la imaginaste.',
+    incluye: ['Asentado de ceramica y porcelanato', 'Drywall y cielo raso', 'Pintura latex y esmalte', 'Zocalos y molduras'],
+    tiempo: '2 a 8 semanas',
+    nota: 'Supervisado directamente. Mi cuadrilla trabaja desde hace 15 anos conmigo.',
+    color: '#1e4d6b',
+  },
+  {
+    titulo: 'Trabajos de albanileria',
+    descripcion: 'Tarrajeo, muros, columnas, tabiques. Trabajos puntuales bien hechos, sin contratar lo que no haces.',
+    incluye: ['Tarrajeo de muros', 'Columnas y vigas', 'Tabiques de ladrillo o drywall', 'Reparaciones estructurales menores'],
+    tiempo: '1 a 4 semanas',
+    nota: 'Lo hago personalmente. Trabajos pequenos tambien merecen oficio.',
+    color: '#a04a32',
+  },
+];
+---
+<Layout title="Servicios &mdash; Maestro Constructor">
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Lo que hacemos</span>
+      <h1>Servicios honestos, sin letra chica</h1>
+      <p class="lede">
+        Estos son los seis trabajos en los que tengo mas de 30 anos de oficio.
+        No hago de todo &mdash; hago bien lo que se hacer.
+      </p>
+    </div>
+    <Greca height={16} variant="cenefa"/>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="serv-grid">
+        {servicios.map((s, i) => (
+          <article class="serv-card" style={`--accent:${s.color}`}>
+            <div class="serv-head">
+              <span class="serv-num">{String(i + 1).padStart(2, '0')}</span>
+              <h2>{s.titulo}</h2>
+            </div>
+            <p class="serv-desc">{s.descripcion}</p>
+            <div class="serv-body">
+              <div>
+                <h3 class="serv-h3">Que incluye</h3>
+                <ul class="check-list">
+                  {s.incluye.map(item => (
+                    <li>
+                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M3 8 L7 12 L13 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                      </svg>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="serv-side">
+                <div class="dato">
+                  <span class="dato-label">Tiempo estimado</span>
+                  <span class="dato-valor">{s.tiempo}</span>
+                </div>
+                <div class="nota-maestro">
+                  <span class="nota-arrow">&rarr;</span>
+                  <span>{s.nota}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-section">
+    <div class="container-narrow cta-final">
+      <Greca height={14} variant="rombo" color="#1e4d6b"/>
+      <h2 style="margin-top:24px;">No encuentras lo que buscas?</h2>
+      <p>Llamame y conversamos. A veces lo que necesitas es un consejo, no una obra.</p>
+      <a class="btn btn-primary btn-lg" href="/contacto">Hablar con el maestro</a>
+      <Greca height={14} variant="rombo" color="#1e4d6b"/>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .page-head {
+    background: var(--cal);
+    padding: 64px 0 24px;
+    border-bottom: 1px solid var(--tinta);
+    text-align: center;
+  }
+  .page-head .eyebrow { display: inline-block; margin-bottom: 12px; }
+  .lede { max-width: 60ch; margin: 0 auto 32px; color: var(--cuero); font-size: 1.1rem; }
+
+  .section { padding: 80px 0; }
+  .serv-grid { display: grid; gap: 32px; }
+  .serv-card {
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    border-left: 5px solid var(--accent);
+    border-radius: 5px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow-warm);
+    transition: box-shadow .15s, transform .12s;
+  }
+  .serv-card:hover { box-shadow: var(--shadow-warm-hover); transform: translateY(-2px); }
+  .serv-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  .serv-num {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 2rem;
+    color: var(--accent);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .serv-card h2 {
+    font-size: 1.7rem;
+    margin: 0;
+  }
+  .serv-desc { font-size: 1.05rem; color: var(--cuero); margin-bottom: 22px; max-width: 70ch; }
+  .serv-body {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 36px;
+    padding-top: 22px;
+    border-top: 1px dashed var(--muted);
+  }
+  .serv-h3 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--ladrillo);
+    margin-bottom: 12px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+  }
+  .check-list { list-style: none; padding: 0; margin: 0; }
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--cuero);
+    font-size: 0.98rem;
+  }
+  .check-list svg { color: var(--talavera); flex-shrink: 0; margin-top: 3px; }
+
+  .serv-side { display: flex; flex-direction: column; gap: 18px; }
+  .dato {
+    background: var(--kraft);
+    border: 1px solid var(--tinta);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .dato-label {
+    display: block;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .dato-valor {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    color: var(--tinta);
+    font-weight: 600;
+  }
+  .nota-maestro {
+    background: transparent;
+    padding: 12px 0 0;
+    font-family: 'Caveat', cursive;
+    font-size: 1.25rem;
+    color: var(--talavera);
+    line-height: 1.35;
+    display: flex;
+    gap: 8px;
+  }
+  .nota-arrow { font-family: 'Lora', serif; font-style: italic; }
+
+  .cta-section { background: var(--kraft); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .cta-final { text-align: center; }
+  .cta-final p { color: var(--cuero); margin-bottom: 22px; }
+
+  .btn { display: inline-block; padding: 14px 28px; font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 1.05rem; border-radius: 5px; border: 1.5px solid var(--tinta); text-decoration: none; transition: transform .12s, box-shadow .15s, background .15s; }
+  .btn-primary { background: var(--talavera); color: #faf6ec; }
+  .btn-primary:hover { background: #143b53; transform: translateY(-1px); box-shadow: var(--shadow-warm-hover); }
+  .btn-lg { padding: 14px 28px; }
+
+  @media (max-width: 760px) {
+    .serv-body { grid-template-columns: 1fr; gap: 24px; }
+    .serv-card { padding: 26px 22px; }
+    .section { padding: 56px 0; }
+  }
+</style>

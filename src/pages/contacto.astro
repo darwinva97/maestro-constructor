@@ -1,0 +1,273 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Greca from '../components/Greca.astro';
+import Seal from '../components/Seal.astro';
+
+const waText = encodeURIComponent('Buenas, vi su pagina web y quisiera conversar sobre mi obra.');
+const waHref = `https://wa.me/51999888777?text=${waText}`;
+---
+<Layout title="Contacto &mdash; Maestro Constructor">
+
+  <section class="page-head">
+    <div class="container">
+      <span class="eyebrow">Contacto</span>
+      <h1>Cuentame que quieres hacer</h1>
+      <p class="lede">
+        Voy yo mismo a ver el terreno o la obra, sin compromiso.
+        Llamame, escribeme o llename el formulario &mdash; respondo el mismo dia.
+      </p>
+    </div>
+    <Greca height={16} variant="cenefa"/>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+
+      <!-- DATOS -->
+      <aside class="datos">
+        <div class="dato-bloque">
+          <h3>Donde estamos</h3>
+          <p>
+            Jr. Los Constructores 245<br/>
+            San Borja, Lima &mdash; Peru
+          </p>
+        </div>
+        <div class="dato-bloque">
+          <h3>Telefono y WhatsApp</h3>
+          <p>
+            <a href="tel:+51999888777">+51 999 888 777</a><br/>
+            <span class="dato-sub">Te respondo personalmente</span>
+          </p>
+        </div>
+        <div class="dato-bloque">
+          <h3>Correo</h3>
+          <p>
+            <a href="mailto:hola@maestroconstructor.pe">hola@maestroconstructor.pe</a>
+          </p>
+        </div>
+        <div class="dato-bloque">
+          <h3>Horario</h3>
+          <p>
+            Lunes a sabado<br/>
+            7:00 am &mdash; 7:00 pm<br/>
+            <span class="dato-sub">Domingos solo emergencias</span>
+          </p>
+        </div>
+        <div class="firma-bloque">
+          <Seal text="HABLEMOS . PALABRA DE MAESTRO . " inner="JR" rotate={-6} size={130} color="#1e4d6b"/>
+        </div>
+      </aside>
+
+      <!-- WHATSAPP HERO -->
+      <div class="form-col">
+        <div class="wa-block">
+          <div class="wa-icon" aria-hidden="true">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-1.7-.9-2.9-1.6-4-3.5-.3-.5.3-.5.8-1.6.1-.2 0-.3 0-.5s-.6-1.4-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.3 3.1c.2.2 2.2 3.4 5.4 4.7 2 .8 2.8.9 3.8.8.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4 0-.2-.2-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.1-1.3c1.5.8 3.1 1.3 4.9 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.6 0-3.1-.4-4.5-1.2l-.3-.2-3.1.8.8-3-.2-.3C3.9 15 3.5 13.5 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.3-8.5 8.3z"/>
+            </svg>
+          </div>
+          <h2>Llamame</h2>
+          <p>La forma mas rapida. Te respondo en minutos durante horario de trabajo.</p>
+          <a class="btn btn-wa" href={waHref} target="_blank" rel="noopener">
+            Escribir por WhatsApp &rarr;
+          </a>
+          <p class="firma" style="margin-top:14px;">&mdash; Jose Ramirez</p>
+        </div>
+
+        <!-- FORMULARIO -->
+        <form class="form" action="https://formsubmit.co/hola@maestroconstructor.pe" method="POST">
+          <h2>O cuentame por escrito</h2>
+          <p class="form-intro">Cuentame que quieres hacer. Mientras mas detalles me des, mejor te puedo aconsejar.</p>
+
+          <div class="row">
+            <div class="field">
+              <label for="nombre">Tu nombre</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Como te llamas" />
+            </div>
+            <div class="field">
+              <label for="telefono">Telefono</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+51 999 888 777" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo (opcional)</label>
+            <input type="email" id="email" name="email" placeholder="tu@correo.com" />
+          </div>
+
+          <div class="field">
+            <label for="tipo">Que quieres hacer?</label>
+            <select id="tipo" name="tipo" required>
+              <option value="">Eliges una opcion...</option>
+              <option>Construir una casa nueva</option>
+              <option>Ampliar mi casa actual</option>
+              <option>Remodelar la cocina</option>
+              <option>Remodelar el bano</option>
+              <option>Trabajos de albanileria o acabados</option>
+              <option>Solo quiero un consejo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="mensaje">Cuentame mas</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Donde queda el terreno o la obra? Que has pensado? Cuanto tiempo tienes?"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg">Enviar mensaje al maestro</button>
+          <p class="form-foot">
+            Tambien me puedes llamar al <a href="tel:+51999888777">+51 999 888 777</a>.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .page-head {
+    background: var(--cal);
+    padding: 64px 0 24px;
+    border-bottom: 1px solid var(--tinta);
+    text-align: center;
+  }
+  .page-head .eyebrow { display: inline-block; margin-bottom: 12px; }
+  .lede { max-width: 60ch; margin: 0 auto 32px; color: var(--cuero); font-size: 1.1rem; }
+
+  .section { padding: 80px 0; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .datos {
+    background: var(--kraft);
+    border: 1px solid var(--tinta);
+    border-radius: 5px;
+    padding: 30px 28px;
+    box-shadow: var(--shadow-warm);
+    position: relative;
+  }
+  .dato-bloque { margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px dashed var(--cuero-old); }
+  .dato-bloque:last-of-type { border-bottom: none; padding-bottom: 6px; }
+  .dato-bloque h3 {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ladrillo);
+    margin-bottom: 6px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+  }
+  .dato-bloque p { font-size: 1.05rem; color: var(--tinta); font-family: 'Lora', serif; margin: 0; line-height: 1.5; }
+  .dato-bloque a { color: var(--talavera); text-decoration: none; border-bottom: 1px solid var(--talavera); }
+  .dato-bloque a:hover { color: var(--ladrillo); border-bottom-color: var(--ladrillo); }
+  .dato-sub { font-family: 'Caveat', cursive; font-size: 1.1rem; color: var(--muted); }
+  .firma-bloque { text-align: center; margin-top: 14px; }
+
+  .wa-block {
+    background: var(--cal-crudo);
+    border: 2px solid var(--tinta);
+    border-radius: 6px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: var(--shadow-warm);
+    margin-bottom: 36px;
+    position: relative;
+  }
+  .wa-block::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #25d366;
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .wa-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #25d366;
+    border: 1.5px solid var(--tinta);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 16px;
+    box-shadow: var(--shadow-warm);
+  }
+  .wa-block h2 { font-size: 2rem; margin-bottom: 6px; }
+  .wa-block p { color: var(--cuero); margin-bottom: 18px; }
+  .btn-wa {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #25d366;
+    color: #fff;
+    border: 1.5px solid var(--tinta);
+    border-radius: 5px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+    transition: background .15s, transform .12s;
+  }
+  .btn-wa:hover { background: #20bd5b; color: #fff; transform: translateY(-1px); }
+  .firma { font-family: 'Caveat', cursive; font-size: 1.4rem; color: var(--talavera); margin: 0; }
+
+  .form {
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    border-radius: 5px;
+    padding: 34px 32px;
+    box-shadow: var(--shadow-warm);
+  }
+  .form h2 { font-size: 1.8rem; margin-bottom: 6px; }
+  .form-intro { color: var(--muted); margin-bottom: 24px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--tinta);
+    margin-bottom: 6px;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--tinta);
+    border-radius: 4px;
+    background: var(--cal);
+    color: var(--tinta);
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--talavera);
+    box-shadow: 0 0 0 3px rgba(30, 77, 107, 0.15);
+  }
+  .field textarea { resize: vertical; min-height: 110px; font-family: inherit; }
+  .form-foot { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
+  .form-foot a { color: var(--talavera); }
+
+  .btn { display: inline-block; padding: 14px 28px; font-family: 'Source Sans 3', sans-serif; font-weight: 600; font-size: 1.05rem; border-radius: 5px; border: 1.5px solid var(--tinta); text-decoration: none; transition: transform .12s, box-shadow .15s, background .15s; cursor: pointer; }
+  .btn-primary { background: var(--talavera); color: #faf6ec; }
+  .btn-primary:hover { background: #143b53; transform: translateY(-1px); box-shadow: var(--shadow-warm-hover); }
+  .btn-lg { padding: 14px 28px; }
+
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .row { grid-template-columns: 1fr; }
+    .section { padding: 56px 0; }
+  }
+</style>

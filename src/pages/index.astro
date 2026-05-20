@@ -1,0 +1,402 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Greca from '../components/Greca.astro';
+import Seal from '../components/Seal.astro';
+
+const servicios = [
+  {
+    titulo: 'Casa nueva',
+    desc: 'Construyo desde el plano y los cimientos hasta entregar las llaves. Acompano cada decision.',
+    icon: 'casa',
+  },
+  {
+    titulo: 'Remodelaciones',
+    desc: 'Cambiamos cocinas, banos, fachadas. Respetamos tu espacio y dejamos todo limpio al terminar.',
+    icon: 'remodel',
+  },
+  {
+    titulo: 'Ampliaciones',
+    desc: 'Un cuarto mas, un segundo piso, un techo. Calculamos bien para que la obra no afecte lo construido.',
+    icon: 'ampli',
+  },
+];
+
+const valores = [
+  { t: 'Honestidad de precio', d: 'Te entrego presupuesto detallado por escrito. Sin sorpresas, sin "adicionales" inventados.' },
+  { t: 'Oficio probado', d: 'Treinta anos en obras de Lima. Lo que prometo, lo cumplo, y lo firmo.' },
+  { t: 'Garantia escrita', d: 'Cada obra entregada con garantia de 12 meses en estructura y acabados.' },
+  { t: 'Palabra de maestro', d: 'Conmigo se cierra trato con apreton de manos. Despues lo ponemos en papel.' },
+];
+
+const testimonios = [
+  {
+    cita: 'Don Jose construyo nuestra casa en San Juan de Lurigancho. Tres anos despues no ha aparecido ni una rajadura. Asi se trabaja.',
+    autor: 'Familia Mendoza',
+    obra: 'Casa de 2 pisos, 2021',
+  },
+  {
+    cita: 'Lo llame por una ampliacion y termino haciendome tambien la remodelacion del bano. Trabajo limpio y precio justo.',
+    autor: 'Rosa Vargas',
+    obra: 'Ampliacion, 2023',
+  },
+];
+---
+<Layout title="Maestro Constructor &mdash; 30 anos construyendo casas en el Peru">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="eyebrow">Maestros de obra &middot; Desde 1995</span>
+        <h1>30 anos construyendo casas en el Peru</h1>
+        <p class="hero-lede">
+          Soy <em>Jose Ramirez</em>, maestro de obra. Desde 1995 levanto casas, ampliaciones y remodelaciones en Lima.
+          Trabajo con mi cuadrilla de siempre, respondo personalmente por cada obra y entrego la llave cuando todo esta como acordamos.
+          Ni un dia antes, ni una excusa despues.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/contacto">Hablemos de tu obra</a>
+          <a class="btn btn-outline" href="/proyectos">Ver obras realizadas</a>
+        </div>
+        <p class="firma" style="margin-top:28px;">&mdash; Jose, el maestro</p>
+      </div>
+      <div class="hero-aside">
+        <div class="retrato" aria-hidden="true">
+          <div class="retrato-circle">
+            <svg viewBox="0 0 120 120" width="100%" height="100%">
+              <defs>
+                <radialGradient id="rg1" cx="40%" cy="35%" r="75%">
+                  <stop offset="0%" stop-color="#d4a05a"/>
+                  <stop offset="100%" stop-color="#6b3e1e"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="58" fill="url(#rg1)"/>
+              <circle cx="60" cy="48" r="14" fill="#2b1f12" opacity="0.85"/>
+              <path d="M30 105 Q60 70 90 105 Z" fill="#2b1f12" opacity="0.85"/>
+              <rect x="22" y="92" width="76" height="6" fill="#1e4d6b" opacity="0.9"/>
+            </svg>
+          </div>
+          <div class="retrato-tag">
+            <span class="firma">Jose R., maestro de obra</span>
+          </div>
+        </div>
+        <div class="hero-seal">
+          <Seal text="30 ANOS DE OFICIO . MAESTRO . " inner="30" rotate={-12} size={170} color="#a04a32"/>
+        </div>
+      </div>
+    </div>
+    <Greca height={16} variant="cenefa"/>
+  </section>
+
+  <!-- SERVICIOS TEASER -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Lo que hacemos</span>
+        <h2>Tres formas de trabajar contigo</h2>
+        <p class="section-sub">Cada obra es distinta, pero todas pasan por mis manos.</p>
+      </div>
+      <div class="grid-3">
+        {servicios.map(s => (
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              {s.icon === 'casa' && (
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M6 24 L24 8 L42 24"/>
+                  <path d="M10 22 L10 40 L38 40 L38 22"/>
+                  <rect x="20" y="28" width="8" height="12"/>
+                </svg>
+              )}
+              {s.icon === 'remodel' && (
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M8 40 L8 14 L40 14 L40 40"/>
+                  <path d="M8 22 L40 22"/>
+                  <path d="M22 22 L22 40"/>
+                  <circle cx="14" cy="18" r="0.8" fill="currentColor"/>
+                  <circle cx="34" cy="18" r="0.8" fill="currentColor"/>
+                </svg>
+              )}
+              {s.icon === 'ampli' && (
+                <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <path d="M6 40 L6 22 L22 22 L22 40"/>
+                  <path d="M22 40 L22 12 L42 12 L42 40"/>
+                  <path d="M28 24 L36 24 M32 20 L32 28"/>
+                </svg>
+              )}
+            </div>
+            <h3>{s.titulo}</h3>
+            <p>{s.desc}</p>
+            <a href="/servicios" class="card-link">Ver detalles &rarr;</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIA -->
+  <section class="section section-kraft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Lo que nos diferencia</span>
+        <h2>Cuatro cosas que aprendi en 30 anos</h2>
+      </div>
+      <div class="grid-4">
+        {valores.map((v, i) => (
+          <div class="valor">
+            <span class="valor-num">0{i + 1}</span>
+            <h3>{v.t}</h3>
+            <p>{v.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Lo que dicen las familias</span>
+        <h2>Testimonios de obras terminadas</h2>
+      </div>
+      <div class="grid-2">
+        {testimonios.map(t => (
+          <blockquote class="testi">
+            <svg class="quote-mark" viewBox="0 0 40 30" width="40" height="30" aria-hidden="true">
+              <path d="M0 30 L10 14 L10 0 L0 0 Z M16 30 L26 14 L26 0 L16 0 Z" fill="#c08a3e"/>
+            </svg>
+            <p class="cita">&ldquo;{t.cita}&rdquo;</p>
+            <footer>
+              <strong>{t.autor}</strong><br/>
+              <span class="testi-obra">{t.obra}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDITO TEASER -->
+  <section class="section section-talavera">
+    <div class="container credito-teaser">
+      <div>
+        <span class="eyebrow" style="color:#d4a05a;">Pago a credito</span>
+        <h2 style="color:#faf6ec;">Sabemos que construir cuesta. Por eso te damos tiempo.</h2>
+        <p style="color:#e8dcc0;">
+          Tenemos planes de 3, 12 y 24 meses sin trampas. Te explicamos todo en una sola hoja, con cifras claras.
+          No somos banco &mdash; somos tu maestro, y queremos que tu obra avance.
+        </p>
+        <a class="btn btn-ocre" href="/financiamiento">Ver planes de pago</a>
+      </div>
+      <div class="credito-art" aria-hidden="true">
+        <Seal text="PAGO A CREDITO . PALABRA DE MAESTRO . " inner="3-24" rotate={6} size={180} color="#d4a05a"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="section">
+    <div class="container-narrow cta-final">
+      <Greca height={14} variant="rombo" color="#a04a32"/>
+      <h2 style="margin-top:24px;">Hablemos de tu obra</h2>
+      <p>Cuentame que quieres construir. Voy yo mismo a ver el terreno, sin compromiso.</p>
+      <a class="btn btn-primary btn-lg" href="/contacto">Contactar al maestro</a>
+      <p class="firma" style="margin-top:18px;">&mdash; Jose Ramirez</p>
+      <Greca height={14} variant="rombo" color="#a04a32"/>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .hero {
+    background: var(--cal);
+    border-bottom: 1px solid var(--tinta);
+    padding: 64px 0 24px;
+    position: relative;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding-bottom: 48px;
+  }
+  .hero-text h1 { margin-top: 14px; }
+  .hero-lede {
+    font-size: 1.15rem;
+    color: var(--cuero);
+    max-width: 56ch;
+  }
+  .hero-lede em {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--talavera);
+    font-weight: 500;
+  }
+  .hero-actions {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-aside {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+  .retrato {
+    position: relative;
+    z-index: 2;
+  }
+  .retrato-circle {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 2px solid var(--tinta);
+    background: var(--kraft);
+    overflow: hidden;
+    box-shadow: var(--shadow-warm);
+  }
+  .retrato-tag {
+    text-align: center;
+    margin-top: 16px;
+  }
+  .hero-seal {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    z-index: 1;
+    opacity: 0.95;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1.5px solid var(--tinta);
+    text-decoration: none;
+    transition: transform .12s ease, box-shadow .15s ease, background .15s;
+    cursor: pointer;
+  }
+  .btn-primary { background: var(--talavera); color: #faf6ec; }
+  .btn-primary:hover { background: #143b53; color: #faf6ec; transform: translateY(-1px); box-shadow: var(--shadow-warm-hover); }
+  .btn-outline { background: transparent; color: var(--tinta); }
+  .btn-outline:hover { background: var(--kraft-soft); color: var(--tinta); transform: translateY(-1px); }
+  .btn-ocre { background: var(--ocre); color: var(--tinta); border-color: var(--tinta); }
+  .btn-ocre:hover { background: var(--ocre-soft); }
+  .btn-lg { padding: 14px 28px; font-size: 1.05rem; }
+
+  .section { padding: 80px 0; }
+  .section-kraft { background: var(--kraft); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .section-talavera { background: var(--talavera); border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--tinta); }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  .section-head .eyebrow { display: block; margin-bottom: 10px; }
+  .section-sub { color: var(--muted); margin: 0; font-size: 1.05rem; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+
+  .card {
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    border-radius: 5px;
+    padding: 30px 28px;
+    box-shadow: var(--shadow-warm);
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid var(--ocre);
+    border-radius: 3px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-warm-hover); border-color: var(--talavera); }
+  .card-icon { color: var(--talavera); margin-bottom: 16px; }
+  .card h3 { margin-bottom: 8px; }
+  .card p { color: var(--cuero); }
+  .card-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-weight: 600;
+    color: var(--ladrillo);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .card-link:hover { color: var(--talavera); }
+
+  .valor {
+    padding: 22px 18px 22px 22px;
+    border-left: 3px solid var(--ladrillo);
+    background: var(--cal-crudo);
+    border-radius: 0 5px 5px 0;
+    box-shadow: var(--shadow-warm);
+  }
+  .valor-num {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--ladrillo);
+    font-size: 1.3rem;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .valor h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .valor p { font-size: 0.95rem; margin: 0; color: var(--cuero); }
+
+  .testi {
+    margin: 0;
+    background: var(--cal-crudo);
+    border: 1px solid var(--tinta);
+    border-radius: 5px;
+    padding: 32px 30px;
+    position: relative;
+    box-shadow: var(--shadow-warm);
+  }
+  .quote-mark { margin-bottom: 12px; display: block; }
+  .cita {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--tinta);
+    line-height: 1.55;
+  }
+  .testi footer { margin-top: 18px; font-size: 0.95rem; color: var(--cuero); }
+  .testi-obra { color: var(--muted); font-size: 0.85rem; }
+
+  .credito-teaser {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .credito-art { display: grid; place-items: center; }
+  .credito-teaser h2 { margin-top: 12px; }
+
+  .cta-final { text-align: center; }
+  .cta-final h2 { margin-bottom: 10px; }
+  .cta-final p { color: var(--muted); margin-bottom: 22px; }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-aside { order: -1; }
+    .grid-3, .grid-2, .grid-4 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .credito-teaser { grid-template-columns: 1fr; text-align: left; }
+    .hero-seal { position: static; margin-top: -10px; }
+  }
+  @media (max-width: 560px) {
+    .grid-4 { grid-template-columns: 1fr; }
+    .section { padding: 60px 0; }
+    .hero { padding: 44px 0 16px; }
+  }
+</style>
